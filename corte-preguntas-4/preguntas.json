@@ -1,5 +1,5 @@
 {
-  "team": "",
+  "team": "Aris",
   "assignment": "corte-preguntas-4",
   "questions": [
     {
@@ -7,10 +7,7 @@
       "reading": "tuesday-week-9",
       "type": "true_false",
       "statement": "Un modelo de n-gramas se define formalmente como una cadena de Markov de orden n - 1, donde la probabilidad del carácter ci depende únicamente de los n - 1 caracteres inmediatamente anteriores.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 3,
       "source_quote": "An n-gram model is defined as a Markov chain of order n - 1. Recall from page 568 that in a Markov chain the probability of character ci depends only on the immediately preceding characters, not on any other characters."
@@ -20,10 +17,7 @@
       "reading": "tuesday-week-9",
       "type": "true_false",
       "statement": "El suavizado de Laplace asigna una probabilidad nula a las secuencias de palabras que no aparecieron en el conjunto de entrenamiento.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Falso",
       "difficulty_level": 4,
       "source_quote": "The process of adjusting the probability of low-frequency counts is called smoothing. The simplest type of smoothing was suggested by Pierre-Simon Laplace... he assumes that with two more trials, one might be true and one false. Laplace smoothing (also called add-one smoothing) is a step in the right direction..."
@@ -32,37 +26,28 @@
       "id": "tue9-tf-3",
       "reading": "tuesday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #3 sobre la lectura del martes de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "statement": "Los modelos de n-gramas pueden construirse sobre palabras o sílabas, además de caracteres.",
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 2,
+      "source_quote": "we can have n-gram models over sequences of words, syllables, or other units; not just over characters."
     },
     {
       "id": "tue9-tf-4",
       "reading": "tuesday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #4 sobre la lectura del martes de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "statement": "En el reconocimiento de entidades nombradas, basta con localizar los nombres del documento; determinar a qué clase pertenecen queda fuera de esta tarea.",
+      "options": ["Verdadero", "Falso"],
+      "correct_option": "Falso",
+      "difficulty_level": 4,
+      "source_quote": "Named-entity recognition is the task of finding names of things in a document and deciding what class they belong to."
     },
     {
       "id": "tue9-tf-5",
       "reading": "tuesday-week-9",
       "type": "true_false",
       "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 1,
       "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
@@ -101,31 +86,31 @@
       "id": "tue9-mc-3",
       "reading": "tuesday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #3 sobre la lectura del martes de la semana 9",
+      "statement": "Un identificador de idioma compara dos candidatos. Para A, P(A) = 0,8 y P(texto | A) = 0,01; para B, P(B) = 0,2 y P(texto | B) = 0,03. Al aplicar Bayes, ¿qué idioma debe elegir y por qué?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "A, porque su puntuación conjunta es 0,008 y la de B es 0,006.",
+        "B, porque su puntuación conjunta es 0,006 y la de A es 0,008.",
+        "A, porque la probabilidad previa basta para decidir en cualquier texto.",
+        "B, porque la verosimilitud basta para decidir aunque las probabilidades previas difieran."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "A, porque su puntuación conjunta es 0,008 y la de B es 0,006.",
+      "difficulty_level": 7,
+      "source_quote": "we want to select the most probable language given the text, so we apply Bayes’ rule followed by the Markov assumption to get the most probable language:"
     },
     {
       "id": "tue9-mc-4",
       "reading": "tuesday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #4 sobre la lectura del martes de la semana 9",
+      "statement": "Si una misma oración admite dos interpretaciones, ¿qué representación proponen Russell y Norvig para tratar esa ambigüedad?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Una lista que descarta todas las interpretaciones salvo la primera.",
+        "Una clasificación que marca como incorrecta cualquier oración ambigua.",
+        "Una distribución de probabilidad sobre sus posibles significados.",
+        "Un conjunto de reglas que asigna la misma interpretación a todas las oraciones."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Una distribución de probabilidad sobre sus posibles significados.",
+      "difficulty_level": 3,
+      "source_quote": "we cannot speak of a single meaning for a sentence, but rather of a probability distribution over possible meanings."
     },
     {
       "id": "tue9-mc-5",
@@ -140,17 +125,14 @@
       ],
       "correct_option": "Opción A (edítenla)",
       "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "source_quote": "      python -m pytest corte-preguntas-4\tests\test_validar_entregable_4.py -q"
     },
     {
       "id": "thu9-tf-1",
       "reading": "thursday-week-9",
       "type": "true_false",
       "statement": "En la técnica de mapas de influencia, la fuerza de influencia militar de una unidad se mantiene constante y no disminuye a medida que se incrementa la distancia a su posición.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Falso",
       "difficulty_level": 3,
       "source_quote": "Influence is taken to drop off with distance. The fire team's decisive influence doesnt't significantly extend beyond the hedgerow of the next field."
@@ -160,10 +142,7 @@
       "reading": "thursday-week-9",
       "type": "true_false",
       "statement": "Un mapa de fragmentación o frag-map utilizado en aprendizaje táctico se genera únicamente mediante análisis geométrica previa del mapa y no depende de la experiencia acumulada durante el juego.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Falso",
       "difficulty_level": 5,
       "source_quote": "The frag-map is independent of any analysis. It is a set of data learned from experience."
@@ -172,37 +151,28 @@
       "id": "thu9-tf-3",
       "reading": "thursday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #3 sobre la lectura del jueves de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "statement": "Usar una cuadrícula para el análisis táctico exige que la geometría original del nivel también esté construida con casillas.",
+      "options": ["Verdadero", "Falso"],
+      "correct_option": "Falso",
+      "difficulty_level": 4,
+      "source_quote": "For a non-tile-based level, we can impose a grid over the geometry and use the grid for tactical analysis."
     },
     {
       "id": "thu9-tf-4",
       "reading": "thursday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #4 sobre la lectura del jueves de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "statement": "Una unidad de reconocimiento puede tener un valor de influencia alto aunque su capacidad de combate sea mínima.",
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 5,
+      "source_quote": "a reconnaissance unit might have a large influence (it can command artillery strikes, for example) with minimal combat strength."
     },
     {
       "id": "thu9-tf-5",
       "reading": "thursday-week-9",
       "type": "true_false",
       "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del jueves de la semana 9",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 1,
       "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
@@ -218,7 +188,7 @@
         "Opción C (Cuadrículas o mallas de casillas)",
         "Opción D (Árboles de partición espacial binaria)"
       ],
-      "correct_option": "Opción C (Cuadrículas o mallas de casillas",
+      "correct_option": "Opción C (Cuadrículas o mallas de casillas)",
       "difficulty_level": 2,
       "source_quote": "Because of the ancestry of tactical analysis in RTS games, the overwhelming majority of current implementations are based on a tile-based grid."
     },
@@ -241,31 +211,31 @@
       "id": "thu9-mc-3",
       "reading": "thursday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #3 sobre la lectura del jueves de la semana 9",
+      "statement": "En una ubicación, dos unidades del bando A aportan influencias de 4 y 5; una del bando B aporta 7. Según el método que suma las influencias de cada bando, ¿quién controla la ubicación y con qué grado de control?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "B, con grado 3, porque 7 supera a la unidad de A con influencia 4.",
+        "A, con grado 9, porque el grado de control coincide con su influencia total.",
+        "B, con grado 2, porque su unidad supera a cualquiera de las unidades de A.",
+        "A, con grado 2, porque su influencia total es 9 frente a 7."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "A, con grado 2, porque su influencia total es 9 frente a 7.",
+      "difficulty_level": 6,
+      "source_quote": "The influence for a whole side is found by simply summing the influence of each unit belonging to that side. The side with the greatest influence on a location can be considered to have control over it, and the degree of control is the difference between its winning influence value and the influence of the second placed side."
     },
     {
       "id": "thu9-mc-4",
       "reading": "thursday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #4 sobre la lectura del jueves de la semana 9",
+      "statement": "Para calcular directamente un mapa de influencia, se modela el tiempo como proporcional a nm y la memoria como proporcional a m, con n unidades y m ubicaciones. Si se duplican las unidades y se triplican las ubicaciones, ¿cómo escalan el tiempo y la memoria en este modelo?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "El tiempo se multiplica por 5 y la memoria por 2.",
+        "El tiempo se multiplica por 6 y la memoria por 3.",
+        "El tiempo se multiplica por 3 y la memoria por 6.",
+        "El tiempo se multiplica por 6 y la memoria por 6."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "El tiempo se multiplica por 6 y la memoria por 3.",
+      "difficulty_level": 7,
+      "source_quote": "In fact, execution time is O(nm), and memory is O(m), where m is the number of locations in the level and n is the number of units."
     },
     {
       "id": "thu9-mc-5",
@@ -287,10 +257,7 @@
       "reading": "tuesday-week-10",
       "type": "true_false",
       "statement": "En las reglas genéticas del Juego de la Vida de Conway, un organismo vivo sobrevive para la siguiente generación únicamente si tiene 4 o 5 vecinos vivos.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Falso",
       "difficulty_level": 2,
       "source_quote": "1. Survivals. Every counter with two or three neighboring counters survives for the next generation. 2. Deaths. Each counter with four or more neighbors dies (is removed) from overpopulation."
@@ -300,10 +267,7 @@
       "reading": "tuesday-week-10",
       "type": "true_false",
       "statement": "Todos los nacimientos y muertes en una generación del Juego de la Vida ocurren de forma simultánea.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 3,
       "source_quote": "It is important to understand that all births and deaths occur simultaneously. Together they constitute a single generation or, as we shall call it, a 'move' in the complete 'life history' of the initial configuration."
@@ -312,37 +276,28 @@
       "id": "tue10-tf-3",
       "reading": "tuesday-week-10",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #3 sobre la lectura del martes de la semana 10",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "statement": "En el Juego de la Vida, el blinker alterna entre una fila horizontal de tres fichas y una vertical, con período 2.",
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 2,
+      "source_quote": "Pattern e is the simplest of what are called \"flip-flops\" (oscillating figures of period 2). It alternates between horizontal and vertical rows of three."
     },
     {
       "id": "tue10-tf-4",
       "reading": "tuesday-week-10",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #4 sobre la lectura del martes de la semana 10",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "statement": "En el artículo de octubre de 1970, Gardner presenta la imposibilidad de crecimiento ilimitado de una población finita como un teorema ya demostrado por Conway.",
+      "options": ["Verdadero", "Falso"],
+      "correct_option": "Falso",
+      "difficulty_level": 5,
+      "source_quote": "Conway conjectures that no pattern can grow without limit."
     },
     {
       "id": "tue10-tf-5",
       "reading": "tuesday-week-10",
       "type": "true_false",
       "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 10",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 1,
       "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
@@ -381,16 +336,16 @@
       "id": "tue10-mc-3",
       "reading": "tuesday-week-10",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #3 sobre la lectura del martes de la semana 10",
+      "statement": "Un glider aislado conserva su evolución habitual durante 12 movimientos. ¿Dónde queda respecto de su posición inicial y con qué orientación?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "A una celda en diagonal, con la orientación inicial.",
+        "A tres celdas en horizontal, reflejado respecto de su orientación inicial.",
+        "A tres celdas en diagonal, con la orientación inicial.",
+        "A doce celdas en diagonal, reflejado respecto de su orientación inicial."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "A tres celdas en diagonal, con la orientación inicial.",
+      "difficulty_level": 6,
+      "source_quote": "Since the glider replicates itself in the same orientation after four moves, and has traveled one cell diagonally, one says that it glides across the field at a fourth the speed of light."
     },
     {
       "id": "tue10-mc-4",
@@ -427,10 +382,7 @@
       "reading": "tuesday-week-11",
       "type": "true_false",
       "statement": "En el autómata celular correspondiente a la Regla 250, partir de una sola celda negra genera un patrón completamente negro que se expande de forma uniforme por todo el plano.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Falso",
       "difficulty_level": 3,
       "source_quote": "And rather than producing a pattern that is uniformly filled with black, this rule now instead gives a pattern that repeatedly alternates between black and white like a checkerboard... In the numbering scheme of Chapter 3, this is cellular automaton rule 250."
@@ -440,10 +392,7 @@
       "reading": "tuesday-week-11",
       "type": "true_false",
       "statement": "La Regla 90 establece que una celda debe pintarse de negro en el siguiente paso si uno u otro de sus vecinos inmediatos (pero no ambos) estaba negro en el paso anterior, produciendo un patrón anidado o fractal.",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 4,
       "source_quote": "This time the rule specifies that a cell should be black when either its left neighbor or its right neighbor—but not both—were black on the step before... the pattern obtained is intricate, but has a definite nested structure."
@@ -452,24 +401,18 @@
       "id": "tue11-tf-3",
       "reading": "tuesday-week-11",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #3 sobre la lectura del martes de la semana 11",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "statement": "En el experimento de Wolfram, la regla 30 produce un patrón complejo aunque se parte de una sola celda negra y se aplica una regla simple.",
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 3,
+      "source_quote": "even with simple underlying rules and simple initial conditions, it is possible to produce behavior of great complexity."
     },
     {
       "id": "tue11-tf-4",
       "reading": "tuesday-week-11",
       "type": "true_false",
       "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #4 sobre la lectura del martes de la semana 11",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 1,
       "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
@@ -479,10 +422,7 @@
       "reading": "tuesday-week-11",
       "type": "true_false",
       "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 11",
-      "options": [
-        "Verdadero",
-        "Falso"
-      ],
+      "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
       "difficulty_level": 1,
       "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
@@ -521,31 +461,31 @@
       "id": "tue11-mc-3",
       "reading": "tuesday-week-11",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #3 sobre la lectura del martes de la semana 11",
+      "statement": "Según la descripción de la regla 30, si una celda y su vecina derecha eran blancas, pero la vecina izquierda era negra, ¿de qué color será la celda en el siguiente paso?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Negra, porque adopta el color anterior de su vecina izquierda.",
+        "Blanca, porque conserva su propio color anterior.",
+        "Blanca, porque adopta el color anterior de su vecina derecha.",
+        "Negra, porque invierte el color anterior de su vecina izquierda."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Negra, porque adopta el color anterior de su vecina izquierda.",
+      "difficulty_level": 6,
+      "source_quote": "If both of these were white on the previous step, then take the new color of the cell to be whatever the previous color of its left-hand neighbor was."
     },
     {
       "id": "tue11-mc-4",
       "reading": "tuesday-week-11",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #4 sobre la lectura del martes de la semana 11",
+      "statement": "En la regla 110, la celda central era negra y sus vecinas izquierda y derecha eran blancas. Al comprobar las excepciones descritas por Wolfram, ¿cuál será su nuevo color?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Blanca, porque las dos vecinas tienen el mismo color.",
+        "Negra, porque no se cumple ninguna de las dos condiciones que producen blanco.",
+        "Blanca, porque la celda central tenía un color distinto del de sus vecinas.",
+        "Negra, porque las tres celdas tenían el mismo color."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Negra, porque no se cumple ninguna de las dos condiciones que producen blanco.",
+      "difficulty_level": 6,
+      "source_quote": "takes the new color of a cell to be black in every case except when the previous colors of the cell and its two neighbors were all the same, or when the left neighbor was black and the cell and its right neighbor were both white."
     },
     {
       "id": "tue11-mc-5",
