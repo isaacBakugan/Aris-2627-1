@@ -6,27 +6,27 @@
       "id": "tue9-tf-1",
       "reading": "tuesday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #1 sobre la lectura del martes de la semana 9",
+      "statement": "Un modelo de n-gramas se define formalmente como una cadena de Markov de orden n - 1, donde la probabilidad del carácter ci depende únicamente de los n - 1 caracteres inmediatamente anteriores.",
       "options": [
         "Verdadero",
         "Falso"
       ],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 3,
+      "source_quote": "An n-gram model is defined as a Markov chain of order n - 1. Recall from page 568 that in a Markov chain the probability of character ci depends only on the immediately preceding characters, not on any other characters."
     },
     {
       "id": "tue9-tf-2",
       "reading": "tuesday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #2 sobre la lectura del martes de la semana 9",
+      "statement": "El suavizado de Laplace asigna una probabilidad nula a las secuencias de palabras que no aparecieron en el conjunto de entrenamiento.",
       "options": [
         "Verdadero",
         "Falso"
       ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 4,
+      "source_quote": "The process of adjusting the probability of low-frequency counts is called smoothing. The simplest type of smoothing was suggested by Pierre-Simon Laplace... he assumes that with two more trials, one might be true and one false. Laplace smoothing (also called add-one smoothing) is a step in the right direction..."
     },
     {
       "id": "tue9-tf-3",
@@ -71,31 +71,31 @@
       "id": "tue9-mc-1",
       "reading": "tuesday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #1 sobre la lectura del martes de la semana 9",
+      "statement": "¿Cómo se define el modelo de representación de texto bag of words model en la clasificación de documentos?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Una representación matricial que conserva el orden sintáctico estricto y las relaciones de dependencia gramatical.)",
+        "Opción B (Un vector de características formado por la frecuencia o presencia de palabras del vocabulario, ignorando por completo el orden en que aparecen.)",
+        "Opción C (Un autómata de estados finitos que analiza únicamente la raíz morfológica de los sustantivos.)",
+        "Opción D (Una tabla de decisión probabilística basada en la longitud en caracteres del documento.)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción B (Un vector de características formado por la frecuencia o presencia de palabras del vocabulario, ignorando por completo el orden en que aparecen.)",
+      "difficulty_level": 2,
+      "source_quote": "This unigram representation has been called the bag of words model. You can think of the model as putting the words of the training corpus in a bag and then selecting words one at a time. The notion of order of the words is lost..."
     },
     {
       "id": "tue9-mc-2",
       "reading": "tuesday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #2 sobre la lectura del martes de la semana 9",
+      "statement": "En la función de puntuación BM25 utilizada en sistemas de recuperación de información, ¿cuáles son los tres factores principales relativos a los términos y documentos que se consideran para calcular la relevancia?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (La frecuencia del término (TF), la frecuencia inversa de documento (IDF) y la longitud del documento relativa al promedio del corpus.)",
+        "Opción B (La longitud del título, el número de enlaces salientes y el código de idioma.)",
+        "Opción C (La profundidad de la URL, el número de imágenes y el autor del documento.)",
+        "Opción D (La entropía cruzada, la distancia de Levenshtein y la tasa de compresión LZW.)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción A (La frecuencia del término (TF), la frecuencia inversa de documento (IDF) y la longitud del documento relativa al promedio del corpus.)",
+      "difficulty_level": 4,
+      "source_quote": "Three factors affect the weight of a query term: First, the frequency with which a query term appears in a document (also known as TF for term frequency)... Second, the inverse document frequency of the term, or IDF... Third, the length of the document."
     },
     {
       "id": "tue9-mc-3",
@@ -146,27 +146,27 @@
       "id": "thu9-tf-1",
       "reading": "thursday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #1 sobre la lectura del jueves de la semana 9",
+      "statement": "En la técnica de mapas de influencia, la fuerza de influencia militar de una unidad se mantiene constante y no disminuye a medida que se incrementa la distancia a su posición.",
       "options": [
         "Verdadero",
         "Falso"
       ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 3,
+      "source_quote": "Influence is taken to drop off with distance. The fire team's decisive influence doesnt't significantly extend beyond the hedgerow of the next field."
     },
     {
       "id": "thu9-tf-2",
       "reading": "thursday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #2 sobre la lectura del jueves de la semana 9",
+      "statement": "Un mapa de fragmentación o frag-map utilizado en aprendizaje táctico se genera únicamente mediante análisis geométrica previa del mapa y no depende de la experiencia acumulada durante el juego.",
       "options": [
         "Verdadero",
         "Falso"
       ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 5,
+      "source_quote": "The frag-map is independent of any analysis. It is a set of data learned from experience."
     },
     {
       "id": "thu9-tf-3",
@@ -211,31 +211,31 @@
       "id": "thu9-mc-1",
       "reading": "thursday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #1 sobre la lectura del jueves de la semana 9",
+      "statement": "En la representación de un nivel de juego para análisis táctico, ¿cuál es el método de división espacial predominantemente utilizado en los juegos de estrategia en tiempo real (RTS)?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Dominios de Dirichlet)",
+        "Opción B (Polígonos de suelo)",
+        "Opción C (Cuadrículas o mallas de casillas)",
+        "Opción D (Árboles de partición espacial binaria)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción C (Cuadrículas o mallas de casillas",
+      "difficulty_level": 2,
+      "source_quote": "Because of the ancestry of tactical analysis in RTS games, the overwhelming majority of current implementations are based on a tile-based grid."
     },
     {
       "id": "thu9-mc-2",
       "reading": "thursday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #2 sobre la lectura del jueves de la semana 9",
+      "statement": "¿Qué técnica simplificada para mapas de influencia asume que la influencia total en una ubicación es igual al valor de la mayor influencia individual aportada por cualquier unidad?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Filtros de convolución)",
+        "Opción B (Inundación de mapa)",
+        "Opción C (Radio de efecto limitado)",
+        "Opción D (Autómatas celulares)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción B (Inundación de mapa)",
+      "difficulty_level": 4,
+      "source_quote": "The last approach uses an even more dramatic simplifying assumption: the influence of each location is equal to the largest influence contributed by any unit."
     },
     {
       "id": "thu9-mc-3",
@@ -286,27 +286,27 @@
       "id": "tue10-tf-1",
       "reading": "tuesday-week-10",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #1 sobre la lectura del martes de la semana 10",
+      "statement": "En las reglas genéticas del Juego de la Vida de Conway, un organismo vivo sobrevive para la siguiente generación únicamente si tiene 4 o 5 vecinos vivos.",
       "options": [
         "Verdadero",
         "Falso"
       ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 2,
+      "source_quote": "1. Survivals. Every counter with two or three neighboring counters survives for the next generation. 2. Deaths. Each counter with four or more neighbors dies (is removed) from overpopulation."
     },
     {
       "id": "tue10-tf-2",
       "reading": "tuesday-week-10",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #2 sobre la lectura del martes de la semana 10",
+      "statement": "Todos los nacimientos y muertes en una generación del Juego de la Vida ocurren de forma simultánea.",
       "options": [
         "Verdadero",
         "Falso"
       ],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 3,
+      "source_quote": "It is important to understand that all births and deaths occur simultaneously. Together they constitute a single generation or, as we shall call it, a 'move' in the complete 'life history' of the initial configuration."
     },
     {
       "id": "tue10-tf-3",
@@ -351,31 +351,31 @@
       "id": "tue10-mc-1",
       "reading": "tuesday-week-10",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #1 sobre la lectura del martes de la semana 10",
+      "statement": "¿Cuántas celdas vecinas se consideran para evaluar cada casilla en el plano del Juego de la Vida?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (4 (únicamente adyacentes en cruz / ortogonales))",
+        "Opción B (6 (en disposición hexagonal))",
+        "Opción C (8 (4 adyacentes ortogonalmente y 4 adyacentes diagonalmente))",
+        "Opción D (12 (incluyendo celdas a dos posiciones de distancia))"
       ],
-      "correct_option": "Opción A (edítenla)",
+      "correct_option": "Opción C (8 (4 adyacentes ortogonalmente y 4 adyacentes diagonalmente))",
       "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "source_quote": "First note that each cell of the checkerboard (assumed to be an infinite plane) has eight neighboring cells, four adjacent orthogonally, four adjacent diagonally."
     },
     {
       "id": "tue10-mc-2",
       "reading": "tuesday-week-10",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #2 sobre la lectura del martes de la semana 10",
+      "statement": "¿Cuál es la condición exacta para que ocurra el nacimiento de una nueva ficha en una casilla vacía?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Que la casilla vacía tenga dos o tres vecinos vivos.)",
+        "Opción B (Que la casilla vacía esté rodeada por al menos cuatro vecinos vivos.)",
+        "Opción C (Que la casilla vacía tenga exactamente un vecino vivo.)",
+        "Opción D (Que la casilla vacía esté adyacente a exactamente tres vecinos vivos (ni más ni menos).)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción D (Que la casilla vacía esté adyacente a exactamente tres vecinos vivos (ni más ni menos).)",
+      "difficulty_level": 2,
+      "source_quote": "3. Births. Each empty cell adjacent to exactly three neighbors--no more, no fewer--is a birth cell. A counter is placed on it at the next move."
     },
     {
       "id": "tue10-mc-3",
@@ -426,27 +426,27 @@
       "id": "tue11-tf-1",
       "reading": "tuesday-week-11",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #1 sobre la lectura del martes de la semana 11",
+      "statement": "En el autómata celular correspondiente a la Regla 250, partir de una sola celda negra genera un patrón completamente negro que se expande de forma uniforme por todo el plano.",
       "options": [
         "Verdadero",
         "Falso"
       ],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 3,
+      "source_quote": "And rather than producing a pattern that is uniformly filled with black, this rule now instead gives a pattern that repeatedly alternates between black and white like a checkerboard... In the numbering scheme of Chapter 3, this is cellular automaton rule 250."
     },
     {
       "id": "tue11-tf-2",
       "reading": "tuesday-week-11",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #2 sobre la lectura del martes de la semana 11",
+      "statement": "La Regla 90 establece que una celda debe pintarse de negro en el siguiente paso si uno u otro de sus vecinos inmediatos (pero no ambos) estaba negro en el paso anterior, produciendo un patrón anidado o fractal.",
       "options": [
         "Verdadero",
         "Falso"
       ],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 4,
+      "source_quote": "This time the rule specifies that a cell should be black when either its left neighbor or its right neighbor—but not both—were black on the step before... the pattern obtained is intricate, but has a definite nested structure."
     },
     {
       "id": "tue11-tf-3",
@@ -491,31 +491,31 @@
       "id": "tue11-mc-1",
       "reading": "tuesday-week-11",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #1 sobre la lectura del martes de la semana 11",
+      "statement": "¿Cuál fue la idea fundamental que concibió Stephen Wolfram a inicios de los años 80 y que dio origen a su propuesta de una 'nueva clase de ciencia'?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Investigar el comportamiento de programas simples elegidos arbitrariamente sin una tarea específica en mente.)",
+        "Opción B (Resolver las ecuaciones parciales de la física clásica mediante supercomputadoras paralelas.)",
+        "Opción C (Demostrar que los autómatas celulares son incapaces de simular sistemas físicos reales.)",
+        "Opción D (Desarrollar algoritmos genéticos para optimizar el rendimiento de procesadores de silicio.)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción A (Investigar el comportamiento de programas simples elegidos arbitrariamente sin una tarea específica en mente.)",
+      "difficulty_level": 2,
+      "source_quote": "But the key idea that I had nearly twenty years ago—and that eventually led to the whole new kind of science in this book—was to ask what happens if one instead just looks at simple arbitrarily chosen programs, created without any specific task in mind. How do such programs typically behave?"
     },
     {
       "id": "tue11-mc-2",
       "reading": "tuesday-week-11",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #2 sobre la lectura del martes de la semana 11",
+      "statement": "Al evaluar la distribución de colores a lo largo del tiempo en la columna central de la Regla 30, ¿cuál es la frecuencia promedio con la que ocurren las celdas blancas y negras?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Opción A (Las celdas negras representan el 75% del total debido al crecimiento expansivo del patrón.)",
+        "Opción B (En promedio, las celdas blancas y negras ocurren exactamente con la misma frecuencia (50% cada una).)",
+        "Opción C (La columna sigue un ciclo estricto de dos celdas negras por cada celda blanca.)",
+        "Opción D (La proporción es impredecible y oscila drásticamente sin estabilizarse.)"
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Opción B (En promedio, las celdas blancas y negras ocurren exactamente con la misma frecuencia (50% cada una).)",
+      "difficulty_level": 5,
+      "source_quote": "For even though it may be impossible to predict what color will occur at any specific step, one still knows for example that black and white will on average always occur equally often."
     },
     {
       "id": "tue11-mc-3",
