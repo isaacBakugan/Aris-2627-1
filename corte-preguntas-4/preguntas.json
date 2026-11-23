@@ -46,11 +46,11 @@
       "id": "tue9-tf-5",
       "reading": "tuesday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 9",
+      "statement": "Si un idioma tiene 100 caracteres y el modelo dice que todos son igual de probables, la perplexity sube cuando la secuencia es más larga.",
       "options": ["Verdadero", "Falso"],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 7,
+      "source_quote": "Suppose there are 100 characters in our language, and our model says they are all equally likely. Then for a sequence of any length, the perplexity will be 100."
     },
     {
       "id": "tue9-mc-1",
@@ -116,16 +116,16 @@
       "id": "tue9-mc-5",
       "reading": "tuesday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #5 sobre la lectura del martes de la semana 9",
+      "statement": "En la clasificación de spam por compresión, ¿cómo se decide si un mensaje nuevo es spam o ham?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Se comprime solo el mensaje y es spam si queda más grande que un tamaño fijo.",
+        "Se agrega a spam y a ham, y se elige la clase donde el mensaje agrega más bytes.",
+        "Se compara su tasa de compresión con el promedio de cada clase y se elige la más lejana.",
+        "Se agrega a spam y a ham, y se elige la clase donde el mensaje agrega menos bytes."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "      python -m pytest corte-preguntas-4\tests\test_validar_entregable_4.py -q"
+      "correct_option": "Se agrega a spam y a ham, y se elige la clase donde el mensaje agrega menos bytes.",
+      "difficulty_level": 7,
+      "source_quote": "Whichever class compresses better—adds the fewer number of additional bytes for the new message—is the predicted class."
     },
     {
       "id": "thu9-tf-1",
@@ -171,11 +171,11 @@
       "id": "thu9-tf-5",
       "reading": "thursday-week-9",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del jueves de la semana 9",
+      "statement": "En el ejemplo de la base de radar, si otro bando controla una ubicación, su calidad es cero aunque tenga muy buena visibilidad.",
       "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 7,
+      "source_quote": "If the location is controlled by another side, this should be zero."
     },
     {
       "id": "thu9-mc-1",
@@ -241,16 +241,16 @@
       "id": "thu9-mc-5",
       "reading": "thursday-week-9",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #5 sobre la lectura del jueves de la semana 9",
+      "statement": "En el ejemplo del frag-map donde la IA muere diez veces en la ubicación A, ¿qué pasa si todos los valores del mapa se multiplican por 0.9 antes de registrar cada frag nuevo?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "A sigue siendo la mejor ubicación y hacen falta otros 10 frags para que la IA aprenda.",
+        "Los valores de B y C se vuelven negativos y la IA también evita esas ubicaciones.",
+        "La IA deja de usar la ubicación A porque aprendió de sus errores.",
+        "El mapa vuelve a los valores iniciales y la IA olvida lo que aprendió en la partida."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "La IA deja de usar la ubicación A porque aprendió de sus errores.",
+      "difficulty_level": 8,
+      "source_quote": "The third map shows the values that would result if all the values are multiplied by 0.9 before each new frag is logged. In this case location A will no longer be used"
     },
     {
       "id": "tue10-tf-1",
@@ -296,11 +296,11 @@
       "id": "tue10-tf-5",
       "reading": "tuesday-week-10",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 10",
+      "statement": "Según Gardner, Conway demostró que una figura que se mueve en horizontal o en vertical no puede ir más rápido que la mitad de la velocidad de la luz.",
       "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 7,
+      "source_quote": "Movement of a finite figure horizontally or vertically into empty space, Conway has also shown, cannot exceed half the speed of light."
     },
     {
       "id": "tue10-mc-1",
@@ -351,31 +351,31 @@
       "id": "tue10-mc-4",
       "reading": "tuesday-week-10",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #4 sobre la lectura del martes de la semana 10",
+      "statement": "Conway siguió la historia de filas horizontales de n fichas hasta n = 20. ¿Qué pasa con una fila de 10 fichas?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Termina en el pentadecathlon, un oscilador de período 15.",
+        "Termina en una honey farm de cuatro beehives.",
+        "Termina en traffic lights, formadas por cuatro blinkers.",
+        "Desaparece por completo."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Termina en el pentadecathlon, un oscilador de período 15.",
+      "difficulty_level": 8,
+      "source_quote": "and 10 lead to the \"pentadecathlon,\" with a life cycle of period 15."
     },
     {
       "id": "tue10-mc-5",
       "reading": "tuesday-week-10",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #5 sobre la lectura del martes de la semana 10",
+      "statement": "¿Qué significan los números del nombre del oscilador \"pulsar CP 48-56-72\"?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Los movimientos que tarda en formarse desde tres heptominós distintos.",
+        "Los vecinos que tiene cada una de sus tres fichas centrales.",
+        "Los períodos de los tres osciladores que lo forman.",
+        "Cuántas fichas tiene en cada uno de sus tres estados, en un ciclo de período 3."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Cuántas fichas tiene en cada uno de sus tres estados, en un ciclo de período 3.",
+      "difficulty_level": 7,
+      "source_quote": "The form c, called \"pulsar CP 48-56-72,\" is an oscillator with a life cycle of period 3. The state shown here has 48 counters, state two has 56 and state 3 has 72, after which the pulsar returns to 48 again."
     },
     {
       "id": "tue11-tf-1",
@@ -411,21 +411,21 @@
       "id": "tue11-tf-4",
       "reading": "tuesday-week-11",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #4 sobre la lectura del martes de la semana 11",
+      "statement": "En la regla 110 de Wolfram, después de unos 2780 pasos sobrevive una estructura que, junto con las franjas periódicas, produce un comportamiento que se repite cada 80 pasos.",
       "options": ["Verdadero", "Falso"],
-      "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Falso",
+      "difficulty_level": 8,
+      "source_quote": "one structure survives, and that structure interacts with the periodic stripes coming from the left to produce behavior that repeats every 240 steps."
     },
     {
       "id": "tue11-tf-5",
       "reading": "tuesday-week-11",
       "type": "true_false",
-      "statement": "PONGAN AQUÍ SU PREGUNTA VERDADERO/FALSO #5 sobre la lectura del martes de la semana 11",
+      "statement": "Wolfram dice que hacer a mano la imagen de la regla 30 de la página 27 toma más o menos una hora, y la de la página 29 tomaría unas semanas.",
       "options": ["Verdadero", "Falso"],
       "correct_option": "Verdadero",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "difficulty_level": 7,
+      "source_quote": "For it takes roughly an hour to make the picture on page 27 by hand, and it would take a few weeks to make the picture on page 29."
     },
     {
       "id": "tue11-mc-1",
@@ -491,16 +491,16 @@
       "id": "tue11-mc-5",
       "reading": "tuesday-week-11",
       "type": "multiple_choice",
-      "statement": "PONGAN AQUÍ SU PREGUNTA DE SELECCIÓN SIMPLE #5 sobre la lectura del martes de la semana 11",
+      "statement": "En la comparación de Wolfram entre un autómata celular y una computadora, ¿con qué se parecen las reglas y las condiciones iniciales?",
       "options": [
-        "Opción A (edítenla)",
-        "Opción B (edítenla)",
-        "Opción C (edítenla)",
-        "Opción D (edítenla)"
+        "Las reglas son como el programa y las condiciones iniciales como las instrucciones de máquina.",
+        "Las reglas son como las instrucciones de máquina y las condiciones iniciales como el programa.",
+        "Las reglas son como la memoria y las condiciones iniciales como los píxeles de la pantalla.",
+        "Las reglas son como el procesador y las condiciones iniciales como los datos de salida."
       ],
-      "correct_option": "Opción A (edítenla)",
-      "difficulty_level": 1,
-      "source_quote": "PONGAN AQUÍ LA CITA TEXTUAL DE LA LECTURA que justifica la respuesta correcta"
+      "correct_option": "Las reglas son como las instrucciones de máquina y las condiciones iniciales como el programa.",
+      "difficulty_level": 8,
+      "source_quote": "In a system like a cellular automaton the underlying rules can be thought of as rough analogs of the machine instructions for a computer, while the initial conditions can be thought of as rough analogs of the program."
     }
   ]
 }
