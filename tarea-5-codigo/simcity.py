@@ -69,7 +69,6 @@ class Zone:
     level: int = 0
     decreased_last_tick: bool = False
 
-
 @dataclass
 class RoadCell:
     """One road cell. A crossing has both horizontal and vertical set."""
@@ -79,7 +78,6 @@ class RoadCell:
     traffic: float = 0.0
     prev_traffic: float = 0.0
 
-
 @dataclass
 class City:
     """Whole game state. Roads are keyed by (row, col), 0-based."""
@@ -87,9 +85,7 @@ class City:
     zones: list[Zone] = field(default_factory=list)
     roads: dict[tuple[int, int], RoadCell] = field(default_factory=dict)
 
-
 # ===== SIMULACION IMPLEMENTADA =====
-
 
 def zone_cells(zone: Zone) -> list[tuple[int, int]]:
     """Return the 9 (row, col) cells covered by the zone, in reading order."""
@@ -99,18 +95,15 @@ def zone_cells(zone: Zone) -> list[tuple[int, int]]:
         for dc in range(ZONE_SIZE)
     ]
 
-
 def _axis_gap(start_a: int, start_b: int) -> int:
     """Gap along one axis between two ZONE_SIZE-long segments (0 if they overlap)."""
     end_a = start_a + ZONE_SIZE - 1
     end_b = start_b + ZONE_SIZE - 1
     return max(0, start_b - end_a, start_a - end_b)
 
-
 def zone_distance(a: Zone, b: Zone) -> int:
     """Manhattan distance between the closest cells of two zones (decision 1)."""
     return _axis_gap(a.row, b.row) + _axis_gap(a.col, b.col)
-
 
 def _nearby_zones(city: City, zone: Zone) -> list[Zone]:
     """Other zones within DISTANCE_LIMIT of `zone` (never the zone itself)."""
@@ -119,7 +112,6 @@ def _nearby_zones(city: City, zone: Zone) -> list[Zone]:
         for other in city.zones
         if other is not zone and zone_distance(zone, other) <= DISTANCE_LIMIT
     ]
-
 
 def _perimeter_cells(zone: Zone) -> list[tuple[int, int]]:
     """The 12 cells orthogonally adjacent to the zone's border (no diagonals)."""
@@ -131,11 +123,9 @@ def _perimeter_cells(zone: Zone) -> list[tuple[int, int]]:
         cells.append((zone.row + offset, zone.col + ZONE_SIZE))  # right
     return cells
 
-
 def adjacent_road_cells(city: City, zone: Zone) -> list[tuple[int, int]]:
     """Road cells touching the zone's perimeter (max 12 positions, no diagonals)."""
     return [cell for cell in _perimeter_cells(zone) if cell in city.roads]
-
 
 def _zone_at(city: City) -> dict[tuple[int, int], Zone]:
     """Map every cell covered by a zone to that zone."""
@@ -144,7 +134,6 @@ def _zone_at(city: City) -> dict[tuple[int, int], Zone]:
         for cell in zone_cells(zone):
             lookup[cell] = zone
     return lookup
-
 
 def update_traffic(city: City) -> None:
     """Move traffic to prev_traffic and recompute traffic (decision 4).
@@ -174,7 +163,6 @@ def update_traffic(city: City) -> None:
         road.prev_traffic = road.traffic
         road.traffic = value
 
-
 def residential_votes(city: City, zone: Zone) -> tuple[int, int]:
     """Return (grow, shrink) votes for a residential zone. Shrink is already x2."""
     grow = 0
@@ -202,7 +190,6 @@ def residential_votes(city: City, zone: Zone) -> tuple[int, int]:
     shrink_causes += max(0, nearby_industrial - 10)
     return grow, 2 * shrink_causes
 
-
 def commercial_votes(city: City, zone: Zone) -> tuple[int, int]:
     """Return (grow, shrink) votes for a commercial zone. Shrink is already x2."""
     grow = 0
@@ -229,7 +216,6 @@ def commercial_votes(city: City, zone: Zone) -> tuple[int, int]:
 
     return grow, 2 * shrink_causes
 
-
 def industrial_votes(city: City, zone: Zone) -> tuple[int, int]:
     """Return (grow, shrink) votes for an industrial zone. Shrink is already x2."""
     grow = len(adjacent_road_cells(city, zone))
@@ -246,13 +232,11 @@ def industrial_votes(city: City, zone: Zone) -> tuple[int, int]:
 
     return grow, 2 * shrink_causes
 
-
 VOTERS = {
     "r": residential_votes,
     "c": commercial_votes,
     "i": industrial_votes,
 }
-
 
 def apply_votes(zone: Zone, grow: int, shrink: int) -> None:
     """Move the level one step toward the winning side, clamped to [0, MAX_LEVEL]."""
@@ -262,7 +246,6 @@ def apply_votes(zone: Zone, grow: int, shrink: int) -> None:
     elif shrink > grow:
         zone.level = max(0, old_level - 1)
     zone.decreased_last_tick = zone.level < old_level
-
 
 def tick(city: City) -> None:
     """Advance the simulation one tick (synchronous update).
@@ -276,9 +259,7 @@ def tick(city: City) -> None:
         apply_votes(zone, grow, shrink)
     update_traffic(city)
 
-
-# ===== COMANDOS (Diego o Verónica) =====
-
+# ===== COMANDOS =====
 
 def parse_column(text: str) -> int:
     """Convert a column name to a 0-based index.
@@ -287,15 +268,24 @@ def parse_column(text: str) -> int:
     - Valid names are the ones in COLUMN_NAMES (A..Z, AA, AB, AC).
     - Raise ValueError for anything else (e.g. "AD", "1", "").
     """
-    raise NotImplementedError("Error: comando no implementado")
-
+    cleaned = text.strip().upper()
+    if cleaned in COLUMN_NAMES:
+        return COLUMN_NAMES.index(cleaned)
+    raise ValueError(f"Columna inválida: {text}")
 
 def parse_row(text: str) -> int:
     """Convert a 1-based row label ("1".."15") to a 0-based index (0..14).
 
     - Raise ValueError if the text is not an integer or is out of 1..ROWS.
     """
-    raise NotImplementedError("Error: comando no implementado")
+    try:
+        val = int(text.strip())
+    except ValueError:
+        raise ValueError(f"Fila inválida: {text}")
+
+    if 1 <= val <= ROWS:
+        return val - 1
+    raise ValueError(f"Fila fuera de rango: {text}")
 
 
 def occupied_cells(city: City) -> set[tuple[int, int]]:
@@ -303,7 +293,10 @@ def occupied_cells(city: City) -> set[tuple[int, int]]:
 
     Tip: use zone_cells(zone) for zones and city.roads.keys() for roads.
     """
-    raise NotImplementedError("Error: comando no implementado")
+    occupied = set(city.roads.keys())
+    for zone in city.zones:
+        occupied.update(zone_cells(zone))
+    return occupied
 
 
 def add_zone(city: City, kind: str, col_text: str, row_text: str) -> str | None:
@@ -311,21 +304,27 @@ def add_zone(city: City, kind: str, col_text: str, row_text: str) -> str | None:
 
     Commands: `r <col> <row>`, `c <col> <row>`, `i <col> <row>` (e.g. `r c 4`
     creates a residential zone covering C4:E6).
-
-    Must:
-    - parse col_text with parse_column and row_text with parse_row; on ValueError
-      return an error message such as "Error: celda inválida".
-    - check the whole 3x3 zone fits in the grid (col + 2 < COLS, row + 2 < ROWS);
-      otherwise return "Error: la zona se sale de la cuadrícula".
-    - check none of its 9 cells is in occupied_cells(city) (other zones or roads);
-      otherwise return "Error: la celda está ocupada".
-    - only if everything is valid, append Zone(kind, row, col) and return None.
-
-    Every error message starts with "Error" and the city must NOT be modified
-    when an error is returned.
     """
-    return "Error: comando no implementado"
+    try:
+        col = parse_column(col_text)
+        row = parse_row(row_text)
+    except ValueError:
+        return "Error: celda inválida"
 
+    # Verify that the zone 3x3 does not go out of the grid
+    if col + ZONE_SIZE > COLS or row + ZONE_SIZE > ROWS:
+        return "Error: la zona se sale de la cuadrícula"
+
+    new_zone = Zone(kind=kind, row=row, col=col)
+    occupied = occupied_cells(city)
+
+    # Verify that none of its 9 cells is occupied by another zone or road
+    for cell in zone_cells(new_zone):
+        if cell in occupied:
+            return "Error: la celda está ocupada"
+
+    city.zones.append(new_zone)
+    return None
 
 def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | None:
     """Add a road starting at (col, row). Command: `a <col> <row> <end>`.
@@ -334,24 +333,69 @@ def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | N
       along `row`, from col to that column: `a c 7 p` = C7..P7.
     - If end_text is a number the road is vertical along `col`, from row to
       that row: `a F 4 9` = F4..F9.
-    - The end may come before the start (e.g. `a p 7 c`); just order the range.
-    - Errors (return a message starting with "Error", city NOT modified):
-        * invalid start/end (parse_column / parse_row raise ValueError),
-        * any cell outside the grid,
-        * any cell covered by a zone,
-        * any cell already holding a road with the SAME orientation
-          (parallel overlap, decision 7).
-    - A cell holding a road with the OTHER orientation becomes a crossing:
-      set both horizontal and vertical to True (drawn as :+:).
-    - Validate ALL cells first, then create/update RoadCell objects.
-      New cells: RoadCell(horizontal=..., vertical=...) with traffic 0.0.
-    - Return None on success.
     """
-    return "Error: comando no implementado"
+    try:
+        start_col = parse_column(col_text)
+        start_row = parse_row(row_text)
+    except ValueError:
+        return "Error: celda inicial inválida"
 
+    end_clean = end_text.strip()
+
+    # Determine if the road is horizontal or vertical according to the final argument
+    if end_clean.isalpha():
+        try:
+            end_col = parse_column(end_clean)
+        except ValueError:
+            return "Error: columna final inválida"
+        is_horizontal = True
+        c_min, c_max = min(start_col, end_col), max(start_col, end_col)
+        road_cells = [(start_row, c) for c in range(c_min, c_max + 1)]
+    elif end_clean.isdigit():
+        try:
+            end_row = parse_row(end_clean)
+        except ValueError:
+            return "Error: fila final inválida"
+        is_horizontal = False
+        r_min, r_max = min(start_row, end_row), max(start_row, end_row)
+        road_cells = [(r, start_col) for r in range(r_min, r_max + 1)]
+    else:
+        return "Error: fin de arteria inválido"
+
+    # 1. Validation: do not overlap with existing zones
+    zone_cells_occupied = {cell for z in city.zones for cell in zone_cells(z)}
+    for cell in road_cells:
+        if cell in zone_cells_occupied:
+            return "Error: la celda está ocupada por una zona"
+
+    # 2. Validation: do not overlap with existing roads (Decision 7)
+    for cell in road_cells:
+        if cell in city.roads:
+            existing = city.roads[cell]
+            if is_horizontal and existing.horizontal:
+                return "Error: la arteria se solapa con una arteria horizontal existente"
+            if not is_horizontal and existing.vertical:
+                return "Error: la arteria se solapa con una arteria vertical existente"
+
+    # 3. Apply changes only after validating all cells
+    for cell in road_cells:
+        if cell in city.roads:
+            # Perpendicular intersection: the alternate orientation is activated
+            if is_horizontal:
+                city.roads[cell].horizontal = True
+            else:
+                city.roads[cell].vertical = True
+        else:
+            city.roads[cell] = RoadCell(
+                horizontal=is_horizontal,
+                vertical=not is_horizontal,
+                traffic=0.0,
+                prev_traffic=0.0,
+            )
+
+    return None
 
 # ===== RENDER & FILES (TODO: Persona 3) =====
-
 
 def render(city: City) -> str:
     """Return the full grid as text: a column header + 15 rows, cells 3 chars wide.
@@ -379,7 +423,6 @@ def render(city: City) -> str:
         lines.append((str(row + 1).ljust(2) + "".join(cells)).rstrip())
     return "\n".join(lines)
 
-
 def save_city(city: City, path: str) -> None:
     """Save the city to `path` (relative path) as JSON using only the stdlib.
 
@@ -395,7 +438,6 @@ def save_city(city: City, path: str) -> None:
     """
     raise NotImplementedError("Error: comando no implementado")
 
-
 def load_city(path: str) -> City:
     """Load a city saved by save_city and return a NEW City (it replaces the old one).
 
@@ -405,7 +447,6 @@ def load_city(path: str) -> City:
     The delivered `ciudad.txt` must be loadable with this function.
     """
     raise NotImplementedError("Error: comando no implementado")
-
 
 # ===== MAIN =====
 
@@ -428,7 +469,6 @@ Notas:
   - La celda indicada es la esquina superior izquierda de la zona.
   - Las mayúsculas de una zona muestran su nivel (0 a 27).
   - Los números sobre las arterias muestran el tráfico."""
-
 
 def _run_command(city: City, line: str) -> City:
     """Execute one non-empty command line and return the (possibly new) city."""
@@ -477,7 +517,6 @@ def _run_command(city: City, line: str) -> City:
         print(f"Error: no se pudo completar el comando ({exc})")
     return city
 
-
 def main() -> int:
     """Read commands from stdin until `salir` or EOF. Returns the exit code."""
     city = City()
@@ -501,7 +540,6 @@ def main() -> int:
             print(HELP_TEXT)
         else:
             city = _run_command(city, stripped)
-
 
 if __name__ == "__main__":
     sys.exit(main())
