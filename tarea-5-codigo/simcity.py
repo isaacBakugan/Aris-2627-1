@@ -7,7 +7,6 @@ Integrantes:
 - Diego Goncalves 30124687
 
 Decisiones de diseño
-====================
 
 1. Distancia: se usa la distancia Manhattan entre las celdas más cercanas de las
    dos zonas (de borde a borde). Dos zonas que se tocan están a distancia 1.
@@ -42,12 +41,11 @@ Decisiones de diseño
 
 from __future__ import annotations
 
-import json  # noqa: F401  (used by save_city / load_city)
+import json  # noqa: F401  (usar para guardar/cargar la ciudad)
 import math
 import sys
 from dataclasses import dataclass, field
 
-# ===== CONSTANTS =====
 
 ROWS: int = 15
 COLS: int = 29
@@ -60,10 +58,7 @@ COLUMN_NAMES: list[str] = [chr(ord("A") + i) for i in range(26)] + ["AA", "AB", 
 ZONE_KINDS: tuple[str, ...] = ("r", "c", "i")
 NEIGHBOR_OFFSETS: tuple[tuple[int, int], ...] = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
-
-# ===== MODEL =====
-
-
+#MODELO
 @dataclass
 class Zone:
     """A 3x3 zone. (row, col) is the top-left cell, 0-based."""
@@ -93,7 +88,7 @@ class City:
     roads: dict[tuple[int, int], RoadCell] = field(default_factory=dict)
 
 
-# ===== SIMULATION (implemented) =====
+# ===== SIMULACION IMPLEMENTADA =====
 
 
 def zone_cells(zone: Zone) -> list[tuple[int, int]]:
