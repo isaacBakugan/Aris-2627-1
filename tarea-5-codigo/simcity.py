@@ -277,7 +277,7 @@ def tick(city: City) -> None:
     update_traffic(city)
 
 
-# ===== COMMANDS (TODO: Persona 2) =====
+# ===== COMANDOS (Diego o Verónica) =====
 
 
 def parse_column(text: str) -> int:
@@ -359,7 +359,7 @@ def render(city: City) -> str:
     Layout (already done in this placeholder): each line starts with a 2-char
     row label (`str(row + 1).ljust(2)`), then 29 cells of CELL_WIDTH chars.
 
-    TODO (Persona 3):
+    (Diego o Verónica terminen esto):
     - Zones: each zone fills its 3x3 cells (9 x 3 chars) with its kind letter
       ("r", "c", "i"). The first `level` letters, in reading order (left to
       right, then top to bottom over the 9x3 characters), are UPPERCASE.
@@ -407,9 +407,8 @@ def load_city(path: str) -> City:
     raise NotImplementedError("Error: comando no implementado")
 
 
-# ===== MAIN (implemented) =====
+# ===== MAIN =====
 
-# User-facing instructions (Spanish), printed at start and with `ayuda`.
 HELP_TEXT: str = """\
 === SimCity simplificado ===
 Comandos:
