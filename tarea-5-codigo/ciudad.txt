@@ -1,0 +1,544 @@
+{
+  "zones": [
+    {
+      "kind": "r",
+      "row": 3,
+      "col": 2,
+      "level": 0,
+      "decreased_last_tick": false
+    },
+    {
+      "kind": "c",
+      "row": 3,
+      "col": 6,
+      "level": 0,
+      "decreased_last_tick": false
+    },
+    {
+      "kind": "c",
+      "row": 3,
+      "col": 10,
+      "level": 0,
+      "decreased_last_tick": false
+    },
+    {
+      "kind": "i",
+      "row": 3,
+      "col": 14,
+      "level": 0,
+      "decreased_last_tick": false
+    },
+    {
+      "kind": "r",
+      "row": 7,
+      "col": 6,
+      "level": 0,
+      "decreased_last_tick": false
+    },
+    {
+      "kind": "i",
+      "row": 7,
+      "col": 14,
+      "level": 0,
+      "decreased_last_tick": false
+    }
+  ],
+  "roads": [
+    {
+      "row": 3,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 3,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 3,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 3,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 4,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 4,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 4,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 5,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 5,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 5,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 8,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 9,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 10,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 11,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 12,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 13,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 14,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 15,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 16,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 17,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 18,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 19,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 6,
+      "col": 20,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 7,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 7,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 7,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 8,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 8,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 8,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 9,
+      "col": 5,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 9,
+      "col": 9,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 9,
+      "col": 13,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 9,
+      "col": 17,
+      "horizontal": false,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 3,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 6,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 7,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 8,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 9,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 10,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 11,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 12,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 13,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 14,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 15,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 16,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 17,
+      "horizontal": true,
+      "vertical": true,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 18,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 19,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    },
+    {
+      "row": 10,
+      "col": 20,
+      "horizontal": true,
+      "vertical": false,
+      "traffic": 0.0,
+      "prev_traffic": 0.0
+    }
+  ]
+}
