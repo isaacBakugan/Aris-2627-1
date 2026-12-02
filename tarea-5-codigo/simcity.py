@@ -1,47 +1,36 @@
-"""SimCity simplificado — Tarea 5 (grupal).
+"""Sim SimCity - Assignment 5.
 
-Aris: 
-Integrantes:
+Team: Aris
+Members:
 - Máximo Mujica 30727257
 - Verónica Girón 29908725
 - Diego Goncalves 30124687
 
-Decisiones de diseño
+Design decisions:
+1. Distance is Manhattan distance between the closest cells of two zones.
+   Nearby means distance <= 10; a zone never counts itself.
+2. Growth causes count as one vote and decline causes as two. The winning
+   side changes the level by one; ties leave it unchanged.
+3. Levels stay within [0, 27]. Only an actual drop sets decreased_last_tick.
+4. Road base traffic sums sqrt(level) for orthogonally adjacent zones.
+   Final traffic is the maximum of its own base and adjacent road bases,
+   in one step without chained propagation.
+5. Traffic above one is rounded for display. Horizontal traffic repeats
+   a single digit, as in Figure 5. Two digits use '=12', '|12' or ':12';
+   displayed values are capped at 99 without changing stored traffic.
+6. New zones have no previous decline; new roads start with zero traffic.
+   Each tick evaluates all votes before changing levels, then updates
+   traffic. Saving and loading preserves the previous-tick history.
+7. Only perpendicular road crossings may overlap. Invalid placements
+   leave the city unchanged.
 
-1. Distancia: se usa la distancia Manhattan entre las celdas más cercanas de las
-   dos zonas (de borde a borde). Dos zonas que se tocan están a distancia 1.
-   "A 10 celdas o menos" significa distancia <= 10. Una zona nunca se cuenta a
-   sí misma.
-
-2. Votos: votos_crecer = suma de los votos de 1; votos_decrecer = 2 × cantidad
-   de causas de decrecimiento. Si crecer > decrecer, el nivel sube 1; si
-   decrecer > crecer, el nivel baja 1; si empatan, no cambia. Como máximo se
-   sube o se baja un solo nivel por tick.
-
-3. Topes: el nivel de una zona siempre queda en [0, 27]. Una zona solo
-   "decreció" (decreased_last_tick = True) si su nivel realmente bajó; una zona
-   en nivel 0 con más votos de decrecimiento no decrece.
-
-4. Tráfico: el tráfico base de una celda de arteria es la suma de sqrt(nivel)
-   de las zonas adyacentes a la celda (arriba/abajo/izquierda/derecha). El
-   tráfico final es max(base propia, base de las celdas de arteria adyacentes).
-   Es un solo paso, sin propagación en cadena. Se guarda como float.
-
-5. Tráfico >= 10: se dibuja con 2 dígitos dentro de la celda de 3 caracteres;
-   si es > 99 se muestra 99. Se dibuja el entero redondeado y solo si el
-   tráfico es > 1. (Lo implementa render, pero se documenta aquí.)
-
-6. Primer tick: decreased_last_tick empieza en False y prev_traffic = traffic,
-   así que en el primer tick nada "decreció".
-
-7. Arterias: solo se permite el cruce perpendicular (se dibuja :+:). Un solape
-   paralelo con otra arteria, una arteria que sale de la cuadrícula o una
-   arteria sobre una zona dan Error y no modifican la cuadrícula.
+The board needs 89 characters: two for row labels and 29 * 3 for cells.
+This preserves cell width and alignment despite the stated width of 88.
 """
 
 from __future__ import annotations
 
-import json  # noqa: F401  (usar para guardar/cargar la ciudad)
+import json
 import math
 import sys
 from dataclasses import dataclass, field
@@ -58,12 +47,11 @@ COLUMN_NAMES: list[str] = [chr(ord("A") + i) for i in range(26)] + ["AA", "AB", 
 ZONE_KINDS: tuple[str, ...] = ("r", "c", "i")
 NEIGHBOR_OFFSETS: tuple[tuple[int, int], ...] = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
-#MODELO
 @dataclass
 class Zone:
     """A 3x3 zone. (row, col) is the top-left cell, 0-based."""
 
-    kind: str  # "r" | "c" | "i"
+    kind: str
     row: int
     col: int
     level: int = 0
@@ -85,7 +73,6 @@ class City:
     zones: list[Zone] = field(default_factory=list)
     roads: dict[tuple[int, int], RoadCell] = field(default_factory=dict)
 
-# ===== SIMULACION IMPLEMENTADA =====
 
 def zone_cells(zone: Zone) -> list[tuple[int, int]]:
     """Return the 9 (row, col) cells covered by the zone, in reading order."""
@@ -117,10 +104,10 @@ def _perimeter_cells(zone: Zone) -> list[tuple[int, int]]:
     """The 12 cells orthogonally adjacent to the zone's border (no diagonals)."""
     cells: list[tuple[int, int]] = []
     for offset in range(ZONE_SIZE):
-        cells.append((zone.row - 1, zone.col + offset))          # above
-        cells.append((zone.row + ZONE_SIZE, zone.col + offset))  # below
-        cells.append((zone.row + offset, zone.col - 1))          # left
-        cells.append((zone.row + offset, zone.col + ZONE_SIZE))  # right
+        cells.append((zone.row - 1, zone.col + offset))
+        cells.append((zone.row + ZONE_SIZE, zone.col + offset))
+        cells.append((zone.row + offset, zone.col - 1))
+        cells.append((zone.row + offset, zone.col + ZONE_SIZE))
     return cells
 
 def adjacent_road_cells(city: City, zone: Zone) -> list[tuple[int, int]]:
@@ -136,7 +123,8 @@ def _zone_at(city: City) -> dict[tuple[int, int], Zone]:
     return lookup
 
 def update_traffic(city: City) -> None:
-    """Move traffic to prev_traffic and recompute traffic (decision 4).
+    """
+    Move traffic to prev_traffic and recompute traffic (decision 4).
 
     base(cell) = sum of sqrt(level) of the zones orthogonally adjacent to the cell.
     traffic(cell) = max(base(cell), base(n) for each adjacent road cell n).
@@ -149,7 +137,6 @@ def update_traffic(city: City) -> None:
         touching: list[Zone] = []
         for dr, dc in NEIGHBOR_OFFSETS:
             zone = zone_lookup.get((row + dr, col + dc))
-            # A cell outside a 3x3 zone can touch it on one side only, but guard anyway.
             if zone is not None and all(zone is not z for z in touching):
                 touching.append(zone)
         base[(row, col)] = sum(math.sqrt(z.level) for z in touching)
@@ -186,12 +173,13 @@ def residential_votes(city: City, zone: Zone) -> tuple[int, int]:
             if other.decreased_last_tick:
                 shrink_causes += 1
 
-    # Every nearby industrial zone from the 11th on is a shrink cause.
     shrink_causes += max(0, nearby_industrial - 10)
     return grow, 2 * shrink_causes
 
 def commercial_votes(city: City, zone: Zone) -> tuple[int, int]:
-    """Return (grow, shrink) votes for a commercial zone. Shrink is already x2."""
+    """Return (grow, shrink) votes; decline votes already count twice.
+    The traffic-decline rule counts all road cells, without an adjacency limit.
+    """
     grow = 0
     shrink_causes = 0
     root = math.sqrt(zone.level)
@@ -200,6 +188,8 @@ def commercial_votes(city: City, zone: Zone) -> tuple[int, int]:
         road = city.roads[cell]
         if road.traffic > 5:
             grow += 1
+
+    for road in city.roads.values():
         if road.traffic < road.prev_traffic:
             shrink_causes += 1
 
@@ -248,7 +238,8 @@ def apply_votes(zone: Zone, grow: int, shrink: int) -> None:
     zone.decreased_last_tick = zone.level < old_level
 
 def tick(city: City) -> None:
-    """Advance the simulation one tick (synchronous update).
+    """
+    Advance the simulation one tick (synchronous update).
 
     (a) votes of every zone are computed on the current state,
     (b) then all levels and decreased_last_tick are updated,
@@ -259,10 +250,10 @@ def tick(city: City) -> None:
         apply_votes(zone, grow, shrink)
     update_traffic(city)
 
-# ===== COMANDOS =====
 
 def parse_column(text: str) -> int:
-    """Convert a column name to a 0-based index.
+    """
+    Convert a column name to a 0-based index.
 
     - Case-insensitive: "a" and "A" -> 0, "ac" / "AC" -> 28.
     - Valid names are the ones in COLUMN_NAMES (A..Z, AA, AB, AC).
@@ -274,7 +265,8 @@ def parse_column(text: str) -> int:
     raise ValueError(f"Columna inválida: {text}")
 
 def parse_row(text: str) -> int:
-    """Convert a 1-based row label ("1".."15") to a 0-based index (0..14).
+    """
+    Convert a 1-based row label ("1".."15") to a 0-based index (0..14).
 
     - Raise ValueError if the text is not an integer or is out of 1..ROWS.
     """
@@ -289,7 +281,8 @@ def parse_row(text: str) -> int:
 
 
 def occupied_cells(city: City) -> set[tuple[int, int]]:
-    """Return every (row, col) occupied by a zone (all 9 cells) or by a road cell.
+    """
+    Return every (row, col) occupied by a zone (all 9 cells) or by a road cell.
 
     Tip: use zone_cells(zone) for zones and city.roads.keys() for roads.
     """
@@ -300,25 +293,28 @@ def occupied_cells(city: City) -> set[tuple[int, int]]:
 
 
 def add_zone(city: City, kind: str, col_text: str, row_text: str) -> str | None:
-    """Add a new level-0 zone of `kind` ("r", "c" or "i") with top-left at (col, row).
+    """
+    Add a new level-0 zone of `kind` ("r", "c" or "i") with top-left at (col, row).
 
     Commands: `r <col> <row>`, `c <col> <row>`, `i <col> <row>` (e.g. `r c 4`
     creates a residential zone covering C4:E6).
+    Reject unknown zone types before changing the city.
     """
+    if kind not in ZONE_KINDS:
+        return "Error: tipo de zona inválido"
+
     try:
         col = parse_column(col_text)
         row = parse_row(row_text)
     except ValueError:
         return "Error: celda inválida"
 
-    # Verify that the zone 3x3 does not go out of the grid
     if col + ZONE_SIZE > COLS or row + ZONE_SIZE > ROWS:
         return "Error: la zona se sale de la cuadrícula"
 
     new_zone = Zone(kind=kind, row=row, col=col)
     occupied = occupied_cells(city)
 
-    # Verify that none of its 9 cells is occupied by another zone or road
     for cell in zone_cells(new_zone):
         if cell in occupied:
             return "Error: la celda está ocupada"
@@ -327,7 +323,8 @@ def add_zone(city: City, kind: str, col_text: str, row_text: str) -> str | None:
     return None
 
 def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | None:
-    """Add a road starting at (col, row). Command: `a <col> <row> <end>`.
+    """
+    Add a road starting at (col, row). Command: `a <col> <row> <end>`.
 
     - If end_text is a column (letter, case-insensitive) the road is horizontal
       along `row`, from col to that column: `a c 7 p` = C7..P7.
@@ -342,7 +339,6 @@ def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | N
 
     end_clean = end_text.strip()
 
-    # Determine if the road is horizontal or vertical according to the final argument
     if end_clean.isalpha():
         try:
             end_col = parse_column(end_clean)
@@ -362,13 +358,11 @@ def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | N
     else:
         return "Error: fin de arteria inválido"
 
-    # 1. Validation: do not overlap with existing zones
     zone_cells_occupied = {cell for z in city.zones for cell in zone_cells(z)}
     for cell in road_cells:
         if cell in zone_cells_occupied:
             return "Error: la celda está ocupada por una zona"
 
-    # 2. Validation: do not overlap with existing roads (Decision 7)
     for cell in road_cells:
         if cell in city.roads:
             existing = city.roads[cell]
@@ -377,10 +371,8 @@ def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | N
             if not is_horizontal and existing.vertical:
                 return "Error: la arteria se solapa con una arteria vertical existente"
 
-    # 3. Apply changes only after validating all cells
     for cell in road_cells:
         if cell in city.roads:
-            # Perpendicular intersection: the alternate orientation is activated
             if is_horizontal:
                 city.roads[cell].horizontal = True
             else:
@@ -395,63 +387,187 @@ def add_road(city: City, col_text: str, row_text: str, end_text: str) -> str | N
 
     return None
 
-# ===== RENDER & FILES (TODO: Persona 3) =====
+
+def _format_road_cell(road: RoadCell) -> str:
+    """Format one road cell as an exact CELL_WIDTH-char string."""
+    if road.traffic > 1:
+        value = min(99, round(road.traffic))
+        text = str(value)
+        if road.horizontal and road.vertical:
+            return f":{text}:" if len(text) == 1 else f":{text}"
+        if road.vertical:
+            return f"|{text}|" if len(text) == 1 else f"|{text}"
+        return text * CELL_WIDTH if len(text) == 1 else f"={text}"
+
+    if road.horizontal and road.vertical:
+        return ":+:"
+    if road.vertical:
+        return "| |"
+    return "==="
+
 
 def render(city: City) -> str:
-    """Return the full grid as text: a column header + 15 rows, cells 3 chars wide.
-
-    Layout (already done in this placeholder): each line starts with a 2-char
-    row label (`str(row + 1).ljust(2)`), then 29 cells of CELL_WIDTH chars.
-
-    (Diego o Verónica terminen esto):
-    - Zones: each zone fills its 3x3 cells (9 x 3 chars) with its kind letter
-      ("r", "c", "i"). The first `level` letters, in reading order (left to
-      right, then top to bottom over the 9x3 characters), are UPPERCASE.
-      Example: level 16 -> 9 uppercase letters in the first line, 7 in the second.
-    - Horizontal road cell: "===".
-    - Vertical road cell: "| |".
-    - Crossing (horizontal and vertical): ":+:".
-    - Traffic (decision 5): if traffic > 1, draw round(traffic) capped at 99.
-      Vertical: number in the center ("|4|"; two digits -> "|12" or similar).
-      Horizontal: the number replaces the symbol ("=4=" or " 4 "; two digits
-      e.g. "=12"/"12="). Keep every cell exactly CELL_WIDTH chars.
+    """Draw the header and 15 rows, with three characters per cell.
+    Zone levels appear as uppercase letters in reading order.
     """
     header = " " * 2 + "".join(name.rjust(2).ljust(CELL_WIDTH) for name in COLUMN_NAMES)
-    lines = [header.rstrip()]
+    lines = [header]
     for row in range(ROWS):
         cells = [" " * CELL_WIDTH for _ in range(COLS)]
-        lines.append((str(row + 1).ljust(2) + "".join(cells)).rstrip())
+
+        for zone in city.zones:
+            zone_row = row - zone.row
+            if not 0 <= zone_row < ZONE_SIZE:
+                continue
+            for offset in range(ZONE_SIZE):
+                first_letter = zone_row * ZONE_SIZE * CELL_WIDTH + offset * CELL_WIDTH
+                cells[zone.col + offset] = "".join(
+                    zone.kind.upper() if first_letter + index < zone.level else zone.kind
+                    for index in range(CELL_WIDTH)
+                )
+
+        for col in range(COLS):
+            road = city.roads.get((row, col))
+            if road is not None:
+                cells[col] = _format_road_cell(road)
+
+        lines.append(str(row + 1).ljust(2) + "".join(cells))
     return "\n".join(lines)
 
 def save_city(city: City, path: str) -> None:
-    """Save the city to `path` (relative path) as JSON using only the stdlib.
+    """Save zones, roads and their previous-tick history as JSON."""
+    data = {
+        "zones": [
+            {
+                "kind": zone.kind,
+                "row": zone.row,
+                "col": zone.col,
+                "level": zone.level,
+                "decreased_last_tick": zone.decreased_last_tick,
+            }
+            for zone in city.zones
+        ],
+        "roads": [
+            {
+                "row": row,
+                "col": col,
+                "horizontal": road.horizontal,
+                "vertical": road.vertical,
+                "traffic": road.traffic,
+                "prev_traffic": road.prev_traffic,
+            }
+            for (row, col), road in sorted(city.roads.items())
+        ],
+    }
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, allow_nan=False)
+        file.write("\n")
 
-    Suggested format:
-        {
-          "zones": [{"kind": "r", "row": 3, "col": 2, "level": 5,
-                     "decreased_last_tick": false}, ...],
-          "roads": [{"row": 6, "col": 2, "horizontal": true, "vertical": false,
-                     "traffic": 2.0, "prev_traffic": 1.0}, ...]
-        }
-    (dict keys must be strings in JSON, so roads go in a list with row/col.)
-    Raise OSError if the file cannot be written; main() prints the error.
-    """
-    raise NotImplementedError("Error: comando no implementado")
+
+def _is_int(value: object) -> bool:
+    """Return True if value is an int and not a bool."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_number(value: object) -> bool:
+    """Return True if value is a finite int/float and not a bool."""
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except OverflowError:
+        return False
+
 
 def load_city(path: str) -> City:
-    """Load a city saved by save_city and return a NEW City (it replaces the old one).
-
-    Raise OSError if the file does not exist / cannot be read, and ValueError
-    (json.JSONDecodeError is one) or KeyError/TypeError if the content is
-    invalid. main() turns those into a message starting with "Error".
-    The delivered `ciudad.txt` must be loadable with this function.
+    """Validate the file and return a new city.
+    Invalid data leaves the current city unchanged.
     """
-    raise NotImplementedError("Error: comando no implementado")
+    with open(path, "r", encoding="utf-8") as file:
+        data = json.load(file)
 
-# ===== MAIN =====
+    if not isinstance(data, dict):
+        raise ValueError("formato de ciudad inválido")
+    raw_zones = data["zones"]
+    raw_roads = data["roads"]
+    if not isinstance(raw_zones, list) or not isinstance(raw_roads, list):
+        raise ValueError("formato de ciudad inválido")
+
+    city = City()
+    occupied: set[tuple[int, int]] = set()
+
+    for item in raw_zones:
+        if not isinstance(item, dict):
+            raise ValueError("zona inválida")
+        kind = item["kind"]
+        row = item["row"]
+        col = item["col"]
+        level = item["level"]
+        decreased = item.get("decreased_last_tick", False)
+
+        if kind not in ZONE_KINDS:
+            raise ValueError("tipo de zona inválido")
+        if not (_is_int(row) and _is_int(col) and _is_int(level)):
+            raise ValueError("coordenadas o nivel inválidos")
+        if not isinstance(decreased, bool):
+            raise ValueError("estado de decrecimiento inválido")
+        if not (0 <= row <= ROWS - ZONE_SIZE and 0 <= col <= COLS - ZONE_SIZE):
+            raise ValueError("zona fuera de la cuadrícula")
+        if not (0 <= level <= MAX_LEVEL):
+            raise ValueError("nivel de zona fuera de rango")
+
+        zone = Zone(
+            kind=kind,
+            row=row,
+            col=col,
+            level=level,
+            decreased_last_tick=decreased,
+        )
+        cells = zone_cells(zone)
+        if any(cell in occupied for cell in cells):
+            raise ValueError("zonas solapadas en el archivo")
+        occupied.update(cells)
+        city.zones.append(zone)
+
+    for item in raw_roads:
+        if not isinstance(item, dict):
+            raise ValueError("arteria inválida")
+        row = item["row"]
+        col = item["col"]
+        horizontal = item["horizontal"]
+        vertical = item["vertical"]
+        traffic = item.get("traffic", 0.0)
+        prev_traffic = item.get("prev_traffic", 0.0)
+
+        if not (_is_int(row) and _is_int(col)):
+            raise ValueError("coordenadas de arteria inválidas")
+        if not (0 <= row < ROWS and 0 <= col < COLS):
+            raise ValueError("arteria fuera de la cuadrícula")
+        if not (isinstance(horizontal, bool) and isinstance(vertical, bool)):
+            raise ValueError("orientación de arteria inválida")
+        if not (horizontal or vertical):
+            raise ValueError("arteria sin orientación")
+        if not (_is_number(traffic) and _is_number(prev_traffic)):
+            raise ValueError("tráfico inválido")
+        if traffic < 0 or prev_traffic < 0:
+            raise ValueError("tráfico negativo")
+
+        coord = (row, col)
+        if coord in occupied or coord in city.roads:
+            raise ValueError("arteria solapada en el archivo")
+
+        city.roads[coord] = RoadCell(
+            horizontal=horizontal,
+            vertical=vertical,
+            traffic=float(traffic),
+            prev_traffic=float(prev_traffic),
+        )
+
+    return city
+
 
 HELP_TEXT: str = """\
-=== SimCity simplificado ===
+=== SimCity ===
 Comandos:
   r <columna> <fila>          Crea una zona residencial de 3x3 (ej.: r c 4)
   c <columna> <fila>          Crea una zona comercial de 3x3   (ej.: c h 2)
@@ -470,11 +586,30 @@ Notas:
   - Las mayúsculas de una zona muestran su nivel (0 a 27).
   - Los números sobre las arterias muestran el tráfico."""
 
+def _split_cell_token(token: str) -> tuple[str, str] | None:
+    """Split a compact cell token like 'c4' or 'AB12' into ('c', '4') or ('AB', '12')."""
+    idx = 0
+    while idx < len(token) and token[idx].isalpha():
+        idx += 1
+    if idx == 0 or idx == len(token):
+        return None
+    col_part, row_part = token[:idx], token[idx:]
+    if not row_part.isdigit():
+        return None
+    return col_part, row_part
+
+
 def _run_command(city: City, line: str) -> City:
     """Execute one non-empty command line and return the (possibly new) city."""
     parts = line.split()
     command = parts[0].lower()
     args = parts[1:]
+
+    if ((command in ZONE_KINDS and len(args) == 1)
+            or (command == "a" and len(args) == 2)):
+        cell = _split_cell_token(args[0])
+        if cell is not None:
+            args = [cell[0], cell[1]] + args[1:]
 
     try:
         if command in ZONE_KINDS:
@@ -513,6 +648,14 @@ def _run_command(city: City, line: str) -> City:
             print("Error: comando inválido")
     except NotImplementedError:
         print("Error: comando no implementado")
+    except OSError:
+        print("Error: no se pudo acceder al archivo; verifica la ruta y los permisos")
+    except json.JSONDecodeError:
+        print("Error: el archivo no contiene una ciudad JSON válida")
+    except UnicodeError:
+        print("Error: el archivo debe estar codificado en UTF-8")
+    except (KeyError, TypeError):
+        print("Error: el archivo de ciudad tiene datos incompletos o inválidos")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Error: no se pudo completar el comando ({exc})")
     return city
